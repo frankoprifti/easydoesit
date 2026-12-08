@@ -1,9 +1,9 @@
 {
   "channel": "beta",
-  "bundle": 202612081047,
+  "bundle": 202612081052,
   "nativeApi": 2,
-  "url": "https://frankoprifti.github.io/easydoesit/live/bundles/202612081047.zip",
-  "sha256": "6f2738a9989d58126a02321e4873f6e9126b2cdf333cd45d32e63417ccb6b7a4",
+  "url": "https://frankoprifti.github.io/easydoesit/live/bundles/202612081052.zip",
+  "sha256": "92e77bb7df4d5c0969d1140349a2710352d545f34f283d4b271929231e609636",
   "rollout": 1,
-  "sig": "ZdxrkAww4EU/jzfmZkwHWo8+PKCY4vDUhRycFXfx6t+7ahXkMcBDZ7yff4O5msMPlKAf+kNl5qWVDXLoz2rvrQ=="
+  "sig": "dzF8in/EvAREzGRo9RT/Usfp5mnrTjTWdczxUigwmLgOGuLAR1RIIDdMuT2CEI1UCTs8hAPeqj+ijxNC6CgTAg=="
 }
