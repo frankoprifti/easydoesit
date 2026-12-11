@@ -9,6 +9,8 @@
 <meta property="og:description" content="A driving game about driving gently. Free on Android, coming soon to iPhone.">
 <meta property="og:image" content="https://frankoprifti.github.io/easydoesit/assets/hero.webp">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://frankoprifti.github.io/easydoesit/">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -213,6 +215,40 @@ footer nav a:hover{color:var(--ink)}
 .dock a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;white-space:nowrap}
 
 
+
+/* Clutch demo */
+.rig{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;margin-top:48px}
+.scene{position:relative;overflow:hidden;min-height:340px;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(180deg,#2c1b4a 0%,#3d2560 46%,#1f1a26 46.2%,#1f1a26 100%)}
+.scene::before{content:"";position:absolute;left:0;right:0;top:12%;height:34.2%;background:url(assets/riverside.webp) center 22%/cover;opacity:.55;mask-image:linear-gradient(0deg,#000 40%,transparent)}
+.road{position:absolute;left:0;right:0;bottom:24%;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 60px,transparent 60px 130px)}
+.car{position:absolute;left:24%;bottom:calc(24% + 16px);width:min(46%,300px);transform-origin:30% 100%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.55))}
+.hud{position:absolute;left:18px;top:16px;right:18px;display:flex;flex-wrap:wrap;gap:10px;z-index:2}
+.hud>div{background:rgba(12,10,18,.78);border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hud span{font-family:var(--display);font-size:24px;font-weight:800;color:var(--ink);min-width:2.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.gear b{font-family:var(--display);font-size:26px;color:var(--accent)}
+.gauge i{display:block;width:90px;height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.gauge i b{display:block;height:100%;width:30%;background:var(--green);border-radius:6px}
+.cup{position:absolute;right:20px;top:76px;width:84px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;z-index:2}
+.cup svg{width:84px;height:auto;display:block;overflow:visible}
+.verdict{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;font-weight:600;font-size:17px;color:var(--ink);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.verdict b{color:var(--accent);letter-spacing:2px}
+.pedalbox{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pedal{position:relative;flex:1;width:100%;min-height:300px;border-radius:24px;background:#1e1830;border:1.5px solid rgba(143,106,216,.45);touch-action:none;cursor:grab;overflow:hidden;user-select:none}
+.pedal:active{cursor:grabbing}
+.pedal .fill{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,#8f6ad8,#5b3fa0);opacity:.85}
+.bite{position:absolute;left:0;right:0;top:36%;height:30%;border-block:2px dashed rgba(255,210,26,.8);background:rgba(255,210,26,.08)}
+.bite span{position:absolute;right:8px;top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.knob{position:absolute;left:12px;right:12px;height:46px;margin-top:-23px;top:0;border-radius:14px;background:var(--ink);color:#2a1f3d;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.knob svg{width:24px;height:24px}
+.motion .pedal.fresh .knob svg{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.plabel{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#b99cf0}
+.again{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+.again:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.scene.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media(max-width:640px){.rig{grid-template-columns:minmax(0,1fr) 104px;gap:12px}.scene{min-height:320px}.car{width:62%;left:8%}.cup{top:62px;right:10px;width:50px;font-size:10px}.cup svg{width:50px}.hud{left:10px;right:10px;top:10px;gap:6px;flex-wrap:nowrap}.hud>div{padding:5px 8px;font-size:12px;gap:5px}.hud span{font-size:18px;min-width:0}.gear b{font-size:20px}.gauge i{display:none}.again{padding:0 10px;font-size:14px;white-space:nowrap}.verdict{font-size:15px}.pedal{min-height:280px}}
+
 /* Motion: brings the page to life; all of it is off under reduced motion */
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--accent),#ff8a1a 60%,#ff3b3b);transform-origin:0 50%;transform:scaleX(0)}
 .rain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -295,6 +331,7 @@ footer nav a:hover{color:var(--ink)}
   *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Easy Does It: Driving Game","description":"A driving game about driving gently: a real clutch and gears, fragile cargo, fussy passengers and roads full of potholes, floods and ice.","genre":["Driving","Simulation","Casual"],"gamePlatform":["Android"],"applicationCategory":"GameApplication","operatingSystem":"Android","url":"https://frankoprifti.github.io/easydoesit/","image":"https://frankoprifti.github.io/easydoesit/assets/hero.webp","author":{"@type":"Person","name":"Franko Prifti","url":"https://frankoprifti.github.io"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://play.google.com/store/apps/details?id=io.github.frankoprifti.easydoesit"}}</script>
 </head>
 <body>
 <a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=99" onblur="this.style.left='-999px'">Skip to content</a>
@@ -304,7 +341,7 @@ footer nav a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34">Easy Does It</a>
     <nav aria-label="Sections">
-      <a href="#play">How it plays</a><a href="#road">The road</a><a href="#jobs">Jobs</a><a href="#garage">Garage</a><a href="support.html">Support</a>
+      <a href="#play">How it plays</a><a href="#try">Try it</a><a href="#road">The road</a><a href="#jobs">Jobs</a><a href="#garage">Garage</a><a href="support.html">Support</a>
       <a class="get" href="#get">Get the game</a>
     </nav>
   </div>
@@ -365,6 +402,44 @@ footer nav a:hover{color:var(--ink)}
       <div class="tile feat reveal" style="--i:3">
         <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#33201c"/><g fill="#4a3330"><rect x="10" y="13" width="32" height="5" rx="2.5"/><rect x="10" y="24" width="32" height="5" rx="2.5"/><rect x="10" y="35" width="32" height="5" rx="2.5"/></g><rect x="10" y="13" width="27" height="5" rx="2.5" fill="#5be37d"/><rect x="10" y="24" width="17" height="5" rx="2.5" fill="#ffd21a"/><rect x="10" y="35" width="8" height="5" rx="2.5" fill="#ff3b3b"/></svg>
         <div><h3>Your car wears like a real one</h3><p>Tyres, brakes, clutch, gearbox, suspension and engine all wear, and the car drives worse as they go. Ride a pothole hard and a wheel can come off.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band demo" id="try" aria-labelledby="try-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow reveal">Try it here</span><h2 id="try-h" class="reveal">Find the bite point</h2></div>
+      <p class="lead reveal">First gear is in and the engine is idling. Let the clutch out without stalling and without spilling the coffee. Drag the pedal down, or use the arrow keys.</p>
+    </div>
+    <div class="rig reveal">
+      <div class="scene" id="scene">
+        <div class="hud">
+          <div class="gear"><b>1</b><small>gear</small></div>
+          <div class="gauge"><span id="rpmtxt">950</span> rpm<i><b id="rpmbar"></b></i></div>
+          <div class="gauge"><span id="kmh">0</span> km/h</div>
+        </div>
+        <div class="road" id="road2"></div>
+        <img class="car" id="dcar" src="assets/cars/golf2.webp" alt="" width="600" height="219">
+        <div class="cup" aria-hidden="true">
+          <svg viewBox="0 0 80 90"><defs><clipPath id="cupin"><path d="M14 22h52l-6 56a6 6 0 0 1-6 5H26a6 6 0 0 1-6-5Z"/></clipPath></defs>
+            <g clip-path="url(#cupin)"><rect id="coffee" x="-40" y="34" width="160" height="90" fill="#6b3d1f"/><rect id="crema" x="-40" y="34" width="160" height="4" fill="#c8915b"/></g>
+            <path d="M14 22h52l-6 56a6 6 0 0 1-6 5H26a6 6 0 0 1-6-5Z" fill="none" stroke="#f6f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M65 36h5a8 8 0 0 1 0 16h-7" fill="none" stroke="#f6f1ea" stroke-width="3.5"/>
+            <g id="drips" fill="#6b3d1f"></g></svg>
+          <span>Coffee</span>
+        </div>
+        <p class="verdict" id="verdict" aria-live="polite">Engine running, first gear in. Let the clutch out.</p>
+      </div>
+      <div class="pedalbox">
+        <div class="pedal" id="pedal" role="slider" tabindex="0" aria-label="Clutch pedal" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Pressed to the floor">
+          <div class="fill" id="pfill"></div>
+          <div class="bite"><span>Bite</span></div>
+          <div class="knob" id="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <span class="plabel">Clutch</span>
+        <button type="button" class="again" id="again">Start again</button>
       </div>
     </div>
   </div>
@@ -604,6 +679,70 @@ footer nav a:hover{color:var(--ink)}
       carImg.style.transform = `translateY(${-(hf + hr) / 2}px) rotate(${Math.atan2(hr - hf, cw * .58)}rad)`;
       requestAnimationFrame(drive);
     };
+  }
+
+  // Clutch demo: let it out without stalling or spilling
+  {
+    const pedal = document.getElementById('pedal'), knob = document.getElementById('knob'), fill = document.getElementById('pfill');
+    const car = document.getElementById('dcar'), road = document.getElementById('road2'), scene = document.getElementById('scene');
+    const rpmTxt = document.getElementById('rpmtxt'), rpmBar = document.getElementById('rpmbar'), kmh = document.getElementById('kmh');
+    const verdict = document.getElementById('verdict'), coffee = document.getElementById('coffee'), crema = document.getElementById('crema'), drips = document.getElementById('drips');
+    const A = 4, K = 3000, G = 2400, K2 = 90, CUP = 2.4, KS = 40, Z = .3;
+    let S, said = '';
+    const reset = () => { S = { p: 0, tp: 0, e: 0, r: 950, v: 0, x: 0, a: 0, ang: 0, angV: 0, peak: 0, stalled: false, spilled: false, done: false, jolt: 0, moved: false }; drips.innerHTML = ''; coffee.setAttribute('y', 34); crema.setAttribute('y', 34); say('Engine running, first gear in. Let the clutch out.'); setP(0); S.p = 0; pedal.classList.add('fresh'); };
+    const say = t => { if (t !== said) { verdict.innerHTML = t; said = t; } };
+    const setP = p => {
+      S.tp = Math.max(0, Math.min(1, p));
+      knob.style.top = (S.tp * 100) + '%'; fill.style.height = ((1 - S.tp) * 100) + '%';
+      pedal.setAttribute('aria-valuenow', Math.round(S.tp * 100));
+      pedal.setAttribute('aria-valuetext', S.tp < .05 ? 'Pressed to the floor' : S.tp > .95 ? 'All the way out' : S.tp >= .36 && S.tp <= .66 ? 'At the bite point' : Math.round(S.tp * 100) + ' percent out');
+      if (S.tp < .04 && (S.stalled || S.done)) reset();
+    };
+    const step = dt => {
+      S.p += (S.tp - S.p) * Math.min(1, dt / .12);
+      if (!S.stalled) {
+        const u = Math.min(1, Math.max(0, (S.p - .36) / .3)), e = u * u * (3 - 2 * u), de = Math.max(0, e - S.e) / dt; S.e = e;
+        const w = S.v * 414, slip = S.done ? 0 : S.r > 1 ? Math.max(0, 1 - w / S.r) : 1;
+        S.a = S.done ? 0 : e * slip * A - (S.v > .01 ? .15 : 0);
+        if (S.v <= .01 && S.a < 0) S.a = 0;
+        if (!S.done) S.r += (G * Math.max(0, 1 - S.r / 1000) - e * slip * K - K2 * de * de * slip) * dt;
+        if (!S.done && e > .98 && slip < .07 && S.v > 1.5) S.done = true;
+        if (S.done) S.r = Math.max(800, S.v * 414);
+        if (S.r < 420) { S.stalled = true; S.r = 0; S.jolt = 1; scene.classList.remove('shake'); void scene.offsetWidth; if (!still) scene.classList.add('shake'); }
+      } else S.a = S.v > 0 ? -5 : 0;
+      S.v = Math.max(0, S.v + S.a * dt); S.x += S.v * dt;
+      const drive = S.a / CUP + (S.jolt ? -1.4 : 0); S.jolt = Math.max(0, S.jolt - dt * 10);
+      S.angV += (KS * (drive - S.ang) - 2 * Z * Math.sqrt(KS) * S.angV) * dt; S.ang += S.angV * dt;
+      S.peak = Math.max(S.peak, Math.abs(S.ang));
+      if (Math.abs(S.ang) > 1 && !S.spilled) { S.spilled = true; for (let i = 0; i < 4; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', S.ang > 0 ? 14 - i * 4 : 66 + i * 4); c.setAttribute('cy', 24 + i * 9); c.setAttribute('r', 3.5 - i * .5); drips.append(c); } coffee.setAttribute('y', 44); crema.setAttribute('y', 44); }
+    };
+    const draw = () => {
+      rpmTxt.textContent = Math.round(S.r / 10) * 10; rpmBar.style.width = Math.min(100, S.r / 30) + '%';
+      rpmBar.style.background = S.r < 650 && !S.done ? '#ff3b3b' : '';
+      kmh.textContent = Math.round(S.v * 3.6);
+      road.style.backgroundPosition = `${-S.x * 90}px 0`;
+      car.style.transform = `rotate(${-S.a * .9}deg)`;
+      const tilt = S.ang * 22; coffee.style.transform = crema.style.transform = `rotate(${tilt}deg)`; coffee.style.transformOrigin = crema.style.transformOrigin = '40px 40px';
+      if (S.stalled) say('Stalled! The engine couldn’t keep up. Push the pedal back to the top to restart, then go slower through the bite point.');
+      else if (S.done) {
+        const st = S.spilled ? 0 : S.peak < .7 ? 3 : S.peak < .82 ? 2 : 1;
+        say(st === 3 ? '<b>★★★</b> Butter smooth. The coffee barely moved.' : st === 2 ? '<b>★★☆</b> Nice and steady. A touch slower through the bite point for three stars.' : st === 1 ? '<b>★☆☆</b> Away, but the coffee felt that. Ease it out slower.' : 'Away, but there’s coffee on the seats. Gentler through the bite point.');
+      } else if (S.spilled) say('Coffee everywhere. Gentler!');
+      else if (S.e > .02) say(S.r < 700 ? 'The revs are dropping. Hold the pedal there a moment…' : 'Biting… keep it slow.');
+    };
+    reset();
+    const fromY = y => { const b = pedal.getBoundingClientRect(); setP((y - b.top) / b.height); };
+    pedal.addEventListener('pointerdown', e => { pedal.setPointerCapture(e.pointerId); pedal.classList.remove('fresh'); fromY(e.clientY); });
+    pedal.addEventListener('pointermove', e => { if (pedal.hasPointerCapture(e.pointerId)) fromY(e.clientY); });
+    pedal.addEventListener('keydown', e => {
+      const d = { ArrowDown: .02, ArrowRight: .02, ArrowUp: -.02, ArrowLeft: -.02, PageDown: .1, PageUp: -.1 }[e.key];
+      if (d !== undefined) { e.preventDefault(); pedal.classList.remove('fresh'); setP(S.tp + d); }
+      if (e.key === 'Home') { e.preventDefault(); setP(0); } if (e.key === 'End') { e.preventDefault(); setP(1); }
+    });
+    document.getElementById('again').onclick = reset;
+    let run = false, t0 = 0;
+    const loop = t => { if (!run) return; const dt = t0 ? Math.min(.05, (t - t0) / 1000) : 0; t0 = t; for (let i = 0; i < 4; i++) step(dt / 4 || 1 / 240); draw(); requestAnimationFrame(loop); };
+    new IntersectionObserver(([e]) => { run = e.isIntersecting; if (run) { t0 = 0; requestAnimationFrame(loop); } }).observe(scene);
   }
 
   // Hero parallax and header edge
