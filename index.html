@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Does It: Driving Game</title>
+<meta name="description" content="A driving game about driving gently. A real clutch and gears, fragile cargo, fussy passengers and roads full of potholes, floods and ice. Free on Android.">
+<meta property="og:title" content="Easy Does It: Driving Game">
+<meta property="og:description" content="A driving game about driving gently. Free on Android.">
+<meta property="og:image" content="https://frankoprifti.github.io/easydoesit/assets/hero.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2c1b4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a game's poster, calm and night-lit rather than loud
+   IDEA the game's own road: highway lettering, warning signs and the route strip graded yellow to black
+   PICTURE the game itself, full width at dusk on the red bridge, then real screens, signs and cars from its code
+   COLOUR dusk violet #2c1b4a, night #160f22, sodium yellow #ffd21a, bridge red #e0573c, lamp-lit white
+   TYPE Overpass 900 for titles (the HUD's highway face) + Overpass 400/600
+   LAYOUT laptop: title band over a full-bleed scene, then bands; phone: same order, stacked */
+:root{color-scheme:dark;--dusk:#2c1b4a;--night:#160f22;--ink:#f6f1ea;--soft:#c9bfd8;--sun:#ffd21a;--red:#e0573c;--asphalt:#24222a;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:36em}
+.play{display:inline-flex;align-items:center;gap:12px;background:var(--sun);color:#1d1600;text-decoration:none;font-weight:800;font-size:18px;padding:14px 22px 12px;border-radius:12px;box-shadow:0 3px 0 #b88f00;transition:transform .15s}
+.play:hover{transform:translateY(-2px)}
+.play:active{transform:translateY(1px);box-shadow:0 1px 0 #b88f00}
+.play:focus-visible,.nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.play svg{width:22px;height:22px}
+.play small{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;opacity:.75;line-height:1}
+/* Top */
+.top{background:var(--dusk)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;max-width:1240px;margin:0 auto;padding:18px max(5vw,18px) 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;text-decoration:none}
+.brand svg{width:30px;height:30px}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600;font-size:16px}
+.nav nav a{text-decoration:none;color:var(--soft)}
+.nav nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 64px;align-items:end;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,88px) max(5vw,18px) clamp(28px,4vw,44px)}
+.hero h1{font-size:clamp(54px,9.4vw,132px);grid-column:1/-1;white-space:nowrap}
+.hero .lead{margin:0}
+.hero .cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--soft);font-size:15px}
+.facts b{color:var(--ink);font-size:20px;font-weight:900;margin-right:4px}
+.scene{position:relative;background:var(--dusk)}
+.scene img{width:100%;height:clamp(260px,46vw,640px);object-fit:cover;object-position:50% 38%}
+/* Route strip: the game's own hazard grades */
+.strip{height:10px;background:linear-gradient(90deg,#ffd21a 0 25%,#ff8a1a 25% 50%,#ff3b3b 50% 75%,#050505 75%)}
+/* How it plays */
+.how{background:var(--night)}
+.how .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:40px}
+.phone{background:#0b0a0f;border-radius:34px;padding:14px 18px;box-shadow:inset 0 0 0 2px #3a3446,0 30px 60px -30px rgba(0,0,0,.8)}
+.phone img{border-radius:20px;width:100%;aspect-ratio:915/412;object-fit:cover}
+.phone+.phone{margin-top:18px;width:78%;margin-left:auto}
+.points{display:grid;gap:28px}
+.point{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.point svg{width:44px;height:44px}
+.point p{color:var(--soft);margin-top:6px}
+/* Hazards: a yellow warning board */
+.road{background:var(--sun);color:#1d1600}
+.road .lead{color:#4a3c00}
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px;list-style:none;padding:0}
+.signs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:#fff6c7;border-radius:14px;padding:14px 16px}
+.signs img{width:64px}
+.signs b{display:block;font-weight:800;font-size:18px;line-height:1.2}
+.signs span{font-size:15px;line-height:1.4;color:#4a3c00}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-radius:12px;overflow:hidden;font-weight:800;font-size:15px}
+.grades div{padding:12px 14px 10px}
+.grades small{display:block;font-weight:400;font-size:14px;opacity:.85}
+/* Places */
+.places{background:var(--dusk)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.head .lead{max-width:30em}
+.maps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.map{position:relative;border-radius:16px;overflow:hidden;background:var(--night);grid-column:span 2}
+.map:nth-child(-n+2){grid-column:span 3}
+.map img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 70%}
+.map>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 16px}
+.map h3{font-size:20px}
+.map p{font-size:15px;color:var(--soft);margin-top:4px}
+.map .n{font-weight:900;font-size:30px;color:var(--sun);white-space:nowrap}
+.map .n small{font-size:14px;font-weight:600;color:var(--soft);margin-left:4px}
+/* Passengers */
+.vips{background:var(--night)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.quote{background:#231a33;border-radius:18px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:18px}
+.quote q{font-size:21px;line-height:1.35;font-weight:600;quotes:"\201C" "\201D"}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.mono{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;flex:none}
+.who b{display:block;line-height:1.2}
+.who span{font-size:14px;color:var(--soft)}
+/* Garage: cars parked along the kerb */
+.garage{background:var(--asphalt)}
+.lot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px;margin-top:44px;list-style:none;padding:0}
+.lot li{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:3px dashed rgba(255,255,255,.22);padding-bottom:12px}
+.lot img{width:100%;height:110px;object-fit:contain;object-position:50% 100%}
+.lot b{display:block;margin-top:12px;font-weight:800;line-height:1.25}
+.lot span{font-size:15px;color:var(--soft);white-space:nowrap}
+.tune{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(48px,6vw,80px)}
+.tune p{color:var(--soft);margin-top:14px}
+.tune img{border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+/* Open Road and updates */
+.more{background:var(--night)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border-radius:20px;padding:clamp(24px,3vw,36px);background:#231a33;display:flex;flex-direction:column;gap:14px}
+.card p{color:var(--soft)}
+.card .big{font-size:clamp(40px,5vw,60px);font-weight:900;line-height:1;color:var(--sun);letter-spacing:-.02em}
+.card .big small{font-size:18px;color:var(--soft);font-weight:600;letter-spacing:0;margin-left:6px}
+/* Close */
+.end{background:var(--red);color:#fff}
+.end .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 40px}
+.end h2{max-width:12em}
+.end p{margin-top:12px;font-size:19px}
+footer{background:#0e0a17;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:900px){.signs{grid-template-columns:repeat(2,minmax(0,1fr))}.lot{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}.how .grid,.tune{grid-template-columns:minmax(0,1fr)}.quotes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.maps{grid-template-columns:repeat(2,minmax(0,1fr))}.map,.map:nth-child(-n+2){grid-column:span 1}.map:last-child{grid-column:span 2}}
+@media(max-width:600px){.hero h1{white-space:normal}.signs{grid-template-columns:minmax(0,1fr)}.lot{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.lot img{height:72px}.nav nav{display:none}.quotes,.two{grid-template-columns:minmax(0,1fr)}.maps{grid-template-columns:minmax(0,1fr)}.map:last-child{grid-column:span 1}.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{padding:9px 11px;border-radius:24px}.phone img{border-radius:14px}.phone+.phone{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="nav">
+    <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28H2Z" fill="#fff" stroke="#e0573c" stroke-width="3" stroke-linejoin="round"/><path d="M7 24h18M9 24c1-5 3-7 7-7s6 2 7 7" fill="none" stroke="#160f22" stroke-width="2.4" stroke-linecap="round"/></svg>Easy Does It</a>
+    <nav aria-label="Sections"><a href="#play">How it plays</a><a href="#road">The road</a><a href="#jobs">Jobs</a><a href="#garage">Garage</a><a href="support.html">Support</a></nav>
+  </div>
+  <div class="hero">
+    <h1>Easy Does It</h1>
+    <div>
+      <p class="lead">A driving game about driving gently. Work a real clutch and gears, and carry wedding cakes, violins and very important passengers over potholes, floods and ice without spilling a drop.</p>
+    </div>
+    <div class="cta">
+      <a class="play" href="https://play.google.com/store/apps/details?id=io.github.frankoprifti.easydoesit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L21 12.6c.5-.3.5-.9 0-1.2L5.1 2c-.5-.3-1.1.1-1.1.6Z" fill="#1d1600"/></svg>
+        <span><small>Free on</small>Google Play</span>
+      </a>
+      <div class="facts"><span><b>64</b>jobs</span><span><b>14</b>VIP passengers</span><span><b>16</b>cars</span></div>
+    </div>
+  </div>
+  <div class="scene"><img src="assets/hero.webp" alt="A blue hatchback crossing a red suspension bridge at dusk, city lights behind it." width="2400" height="1063" fetchpriority="high"></div>
+  <div class="strip" role="presentation"></div>
+</header>
+
+<main>
+<section class="band how" id="play">
+  <div class="wrap">
+    <h2>Smooth is the whole game</h2>
+    <p class="lead" style="margin-top:16px">Nobody here cares how fast you got there. They care whether the soup is still in the pot.</p>
+    <div class="grid">
+      <div>
+        <div class="phone"><img src="assets/play-cobble.webp" alt="Driving on a wet cobbled hill at night, with the speedometer, route strip, car condition and pedals on screen." width="1400" height="630" loading="lazy"></div>
+        <div class="phone"><img src="assets/play-vip.webp" alt="A soprano rides in the back at night while the comfort meter watches every jolt." width="1400" height="630" loading="lazy"></div>
+      </div>
+      <div class="points">
+        <div class="point">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="13" y="4" width="18" height="36" rx="5" fill="#3a2d52"/><rect x="13" y="22" width="18" height="18" rx="5" fill="#8f6ad8"/><path d="M10 22h24" stroke="#ffd21a" stroke-width="2.5" stroke-dasharray="4 3"/></svg>
+          <div><h3>A clutch with a bite point</h3><p>Ease it up until it bites, feed in the gas, and pull away without a lurch. Rush it and you stall; change gear without it and the box grinds. Driving assists are there while you learn.</p></div>
+        </div>
+        <div class="point">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#5be37d" stroke-width="3"/><path d="M5 22h34M22 5v34" stroke="rgba(255,255,255,.2)" stroke-width="2"/><circle cx="27" cy="18" r="5" fill="#f6f1ea"/></svg>
+          <div><h3>Passengers feel every bump</h3><p>A drink in the back shows every jolt and every hard stop. VIPs are fussier still: a sudden brake costs you their mood, and they will tell you so.</p></div>
+        </div>
+        <div class="point">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="#3a2d52"><rect x="4" y="8" width="36" height="5" rx="2.5"/><rect x="4" y="19" width="36" height="5" rx="2.5"/><rect x="4" y="30" width="36" height="5" rx="2.5"/></g><rect x="4" y="8" width="31" height="5" rx="2.5" fill="#5be37d"/><rect x="4" y="19" width="20" height="5" rx="2.5" fill="#ffd21a"/><rect x="4" y="30" width="9" height="5" rx="2.5" fill="#ff3b3b"/></svg>
+          <div><h3>Your car wears like a real one</h3><p>Suspension, tyres, brakes, clutch, gearbox, oil pan and engine all take damage, and the car drives worse as they go. Cook the clutch on a hill start and it slips; ride a pothole hard and a wheel can come off.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band road" id="road">
+  <div class="wrap">
+    <h2>Read the road</h2>
+    <p class="lead" style="margin-top:16px">Every hazard gets a sign before you reach it, and the route strip at the top of the screen grades how hard it will hit.</p>
+    <ul class="signs">
+      <li><img src="assets/signs/pothole.webp" alt="" width="160" height="140"><span><b>Potholes</b>Worn bowls, sharp-edged breaks, lumpy craters and long sags.</span></li>
+      <li><img src="assets/signs/bump.webp" alt="" width="160" height="140"><span><b>Speed bumps</b>Rubber humps, steep cable ridges and long flat tables.</span></li>
+      <li><img src="assets/signs/water.webp" alt="" width="160" height="140"><span><b>Fords</b>Go in fast and the engine drinks the river.</span></li>
+      <li><img src="assets/signs/ice.webp" alt="" width="160" height="140"><span><b>Ice and snow</b>Brake twice as early and half as hard.</span></li>
+      <li><img src="assets/signs/cobble.webp" alt="" width="160" height="140"><span><b>Cobbles, gravel, mud</b>Every surface grips and shakes in its own way.</span></li>
+      <li><img src="assets/signs/rail.webp" alt="" width="160" height="140"><span><b>Tram rails</b>Cross them square and slow.</span></li>
+      <li><img src="assets/signs/slope.webp" alt="" width="160" height="140"><span><b>Hills</b>Hill starts on the handbrake, and engines that overheat on long climbs.</span></li>
+      <li><img src="assets/signs/lights.webp" alt="" width="160" height="140"><span><b>Lights and zebras</b>Stop properly. Running a red ends the job.</span></li>
+      <li><img src="assets/signs/camera.webp" alt="" width="160" height="140"><span><b>Speed cameras</b>Over the limit and the fine comes off your pay.</span></li>
+    </ul>
+    <div class="grades" aria-label="Hazard grades on the route strip">
+      <div style="background:#1d1600;color:#ffd21a">Yellow<small>Ease off</small></div>
+      <div style="background:#ff8a1a">Orange<small>Slow down</small></div>
+      <div style="background:#ff3b3b;color:#fff">Red<small>Crawl</small></div>
+      <div style="background:#050505;color:#fff">Black<small>Not without hydraulics</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band places" id="jobs">
+  <div class="wrap">
+    <div class="head">
+      <h2>Sixty-four jobs, five corners of the map</h2>
+      <p class="lead">Day, dusk and night, in rain, fog and snow. Each job pays more for a smooth ride, and new ones are added all the time, straight into the game.</p>
+    </div>
+    <div class="maps">
+      <article class="map"><img src="assets/oldtown.webp" alt="A sunny street in Old Town with a hazard bollard by the kerb." width="1200" height="531" loading="lazy"><div><div><h3>Old Town</h3><p>Potholes, speed bumps and a mayor</p></div><span class="n">16<small>jobs</small></span></div></article>
+      <article class="map"><img src="assets/riverside.webp" alt="Riverside at night, a lamp lighting the wet road." width="1200" height="531" loading="lazy"><div><div><h3>Riverside</h3><p>Wet roads, floods, bridges and a wedding</p></div><span class="n">14<small>jobs</small></span></div></article>
+      <article class="map"><img src="assets/country.webp" alt="A muddy country lane at night." width="1200" height="531" loading="lazy"><div><div><h3>Countryside</h3><p>Mud, fog, hills and eggs</p></div><span class="n">13<small>jobs</small></span></div></article>
+      <article class="map"><img src="assets/mountain.webp" alt="A snowy mountain town at night with a snowman on the pavement." width="1200" height="531" loading="lazy"><div><div><h3>Mountain</h3><p>Ice, long descents and soup</p></div><span class="n">18<small>jobs</small></span></div></article>
+      <article class="map"><img src="assets/lowhigh.webp" alt="A rock ridge across the road, taller than the car's ground clearance." width="1200" height="531" loading="lazy"><div><div><h3>Low &amp; High</h3><p>Rock ridges that need hydraulics</p></div><span class="n">3<small>jobs</small></span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band vips">
+  <div class="wrap">
+    <div class="head">
+      <h2>Very important, very particular</h2>
+      <p class="lead">Fourteen VIPs ride in the back. Get them there calm and they are delighted; shake them about and they let you know, and if their patience runs out, the job is over.</p>
+    </div>
+    <div class="quotes">
+      <figure class="quote" style="margin:0"><q>Slowly, dear. This soup took me all morning.</q><figcaption class="who"><span class="mono" style="background:#b35a3c">NR</span><span><b>Nana Rosa</b><span>Grandmother of eleven</span></span></figcaption></figure>
+      <figure class="quote" style="margin:0"><q>The hall, please. And remember: the violin is older than your country.</q><figcaption class="who"><span class="mono" style="background:#6b3fa0">EV</span><span><b>Elena Varga</b><span>Concert violinist</span></span></figcaption></figure>
+      <figure class="quote" style="margin:0"><q>The Winter Gala, please. Gently. She took me three weeks.</q><figcaption class="who"><span class="mono" style="background:#2f7fa8">HV</span><span><b>Henrik Vale</b><span>Ice sculptor</span></span></figcaption></figure>
+      <figure class="quote" style="margin:0"><q>The hotel, please. Three hundred guests are waiting for this cake.</q><figcaption class="who"><span class="mono" style="background:#c0476a">AR</span><span><b>Amélie Roux</b><span>Pastry chef</span></span></figcaption></figure>
+      <figure class="quote" style="margin:0"><q>Home, please. Wake me when we get there. Not before.</q><figcaption class="who"><span class="mono" style="background:#2e8a6b">AO</span><span><b>Dr Amara Osei</b><span>Surgeon, off duty</span></span></figcaption></figure>
+      <figure class="quote" style="margin:0"><q>The embassy, please. And I would like to arrive with this glass still full.</q><figcaption class="who"><span class="mono" style="background:#8a6a1f">AO</span><span><b>Ambassador Okafor</b><span>Ambassador</span></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band garage" id="garage">
+  <div class="wrap">
+    <div class="head">
+      <h2>From a free hatchback to a V8</h2>
+      <p class="lead">Sixteen cars, each with its own engine, gearbox, weight and brakes. Earn them with smooth driving, or unlock them by watching a few ads.</p>
+    </div>
+    <ul class="lot" id="lot"></ul>
+    <div class="tune">
+      <div>
+        <h2 style="font-size:clamp(30px,4vw,44px)">Tune it your way</h2>
+        <p>Paint it, then fit parts that change how it drives: engine, brakes, cooling, clutch, suspension, tyres, underbody protection and lights, plus hydraulics to lift the car over rock ridges.</p>
+      </div>
+      <img src="assets/tune.webp" alt="The tuning shop: a blue hatchback with a grid of paint colours and their prices." width="1400" height="644" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band more">
+  <div class="wrap two">
+    <div class="card">
+      <h2 style="font-size:clamp(30px,4vw,44px)">Open Road</h2>
+      <p class="big">$150<small>a kilometre</small></p>
+      <p>A road made fresh every time, that never ends. Earn by the kilometre, more the smoother you drive, with a bonus at every kilometre. Park up whenever you like.</p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:clamp(30px,4vw,44px)">Against the clock</h2>
+      <p class="big">25<small>stars to win</small></p>
+      <p>When you want to go fast after all: 0 to 100 on dry and wet tarmac, a quarter mile, a hill sprint and a flying kilometre, each with five times to beat. Progress syncs with Play Games.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <div>
+      <h2>Take it easy. Get there in one piece.</h2>
+      <p>Free on Android, with optional ads.</p>
+    </div>
+    <a class="play" href="https://play.google.com/store/apps/details?id=io.github.frankoprifti.easydoesit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L21 12.6c.5-.3.5-.9 0-1.2L5.1 2c-.5-.3-1.1.1-1.1.6Z" fill="#1d1600"/></svg>
+      <span><small>Get it on</small>Google Play</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>Easy Does It, by Franko Prifti</span>
+    <nav aria-label="Links"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:frankoprifti@gmail.com">frankoprifti@gmail.com</a><a href="https://frankoprifti.github.io">frankoprifti.github.io</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  const cars = [
+    ['golf2', 'Volta Hatch Mk2 Sport', 0], ['golf1', 'Volta Hatch Mk1 GTI', 3000], ['clio', 'Régie Clé 16V', 3500], ['ro80', 'Neckar R80 Rotary', 4000],
+    ['w123', 'Stern 280 Saloon', 4500], ['golf3', 'Volta Hatch Mk3 2.8 V6', 4500], ['golf5', 'Volta Hatch Mk5 2.0', 5000], ['alfa147', 'Aurelio 147 2.0', 5000],
+    ['cx', 'Javelle CX 25 GTi', 5500], ['w204', 'Stern C 200 Saloon', 6500], ['mk7', 'Volta Hatch Mk7 GTI', 8000], ['golf8', 'Volta Hatch Mk8 GTI', 16000],
+    ['e46', 'Bavaria M3 Coupé', 20000], ['x5', 'Bavaria X5 M', 35000], ['p911', 'Zuffen 2.4 T-top', 55000], ['rsq8', 'Neckar RSQ 4.0 V8', 60000],
+  ];
+  const lot = document.getElementById('lot');
+  for (const [id, name, price] of cars) {
+    const li = document.createElement('li');
+    const img = Object.assign(document.createElement('img'), { src: `assets/cars/${id}.webp`, alt: name, loading: 'lazy' });
+    const b = document.createElement('b'); b.textContent = name;
+    const s = document.createElement('span'); s.textContent = price ? `$${price.toLocaleString('en-US')}` : 'Your first car, free';
+    li.append(img, b, s);
+    lot.append(li);
+  }
+}
+</script>
+</body>
+</html>
