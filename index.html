@@ -10,6 +10,10 @@
 <meta property="og:image" content="https://frankoprifti.github.io/easydoesit/assets/hero.webp">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c0a12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -61,7 +65,8 @@ p{margin:0}
 .bar.scrolled{border-bottom-color:var(--border);background:rgba(12,10,18,.97)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
-.brand svg{width:32px;height:32px}
+.brand img{width:34px;height:34px;transition:transform .5s var(--ease)}
+.brand:hover img{transform:rotate(-12deg)}
 .bar nav{display:flex;align-items:center;gap:6px}
 .bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:16px;border-radius:10px;transition:color .2s,background-color .2s}
 .bar nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
@@ -78,7 +83,8 @@ p{margin:0}
 .hero .wrap{width:100%;padding-block:clamp(120px,16vh,200px) clamp(48px,8vh,96px)}
 .hero-copy{max-width:640px}
 .hero h1{font-size:clamp(76px,12.5vw,176px);line-height:.84;margin-top:18px;text-shadow:0 4px 40px rgba(0,0,0,.35)}
-.hero h1 span{color:var(--accent)}
+.hero h1 .w{display:inline-block}
+.hero h1 .y{color:var(--accent)}
 .hero .lead{color:#e3dcec;margin-top:26px;max-width:29em}
 .hero .stores{margin-top:32px}
 .stats{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;padding:0;list-style:none}
@@ -206,8 +212,46 @@ footer nav a:hover{color:var(--ink)}
 .dock span{display:block;font-size:13px;color:var(--muted)}
 .dock a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;white-space:nowrap}
 
+
+/* Motion: brings the page to life; all of it is off under reduced motion */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--accent),#ff8a1a 60%,#ff3b3b);transform-origin:0 50%;transform:scaleX(0)}
+.rain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.lane{position:relative;height:78px;background:#1a1820;overflow:hidden;border-top:1px solid rgba(255,255,255,.06)}
+.lane::before{content:"";position:absolute;left:0;right:0;top:13px;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 34px,transparent 34px 72px)}
+.hump{position:absolute;bottom:10px;left:62%;width:40px;height:8px;border-radius:40px 40px 0 0;background:repeating-linear-gradient(90deg,#ffd21a 0 8px,#1d1600 8px 16px)}
+.runner{position:absolute;left:0;bottom:9px;width:120px;transform:translateX(-140px);will-change:transform}
+.runner img{width:100%;transform-origin:50% 100%;filter:drop-shadow(0 4px 3px rgba(0,0,0,.5))}
+.lane{border-bottom:0}
+.motion .intro{animation:rise .9s var(--ease) both;animation-delay:calc(var(--d,0) * 110ms + 120ms)}
+.motion .hero h1 .w{animation:word 1s var(--ease) both;animation-delay:calc(var(--d) * 130ms + 220ms)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes word{from{opacity:0;transform:translateY(55%) rotate(5deg)}}
+.motion .hero-bg{animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1.5%)}}
+.motion .signs li img{transform-origin:50% 92%}
+.motion .signs li.in img{animation:swing 1.2s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+@keyframes swing{0%{transform:rotate(-14deg)}35%{transform:rotate(9deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}100%{transform:none}}
+.signs li:hover img{animation:swing .9s var(--ease)}
+.motion .lot li img{transition:transform .9s var(--ease),opacity .9s var(--ease);transition-delay:calc(var(--i,0) * 70ms + 120ms)}
+.motion .lot li:not(.in) img{transform:translateX(-60px);opacity:0}
+.lot li:hover img{animation:hop .55s var(--ease)}
+@keyframes hop{0%,100%{transform:none}30%{transform:translateY(-8px) rotate(-2deg)}60%{transform:translateY(0) rotate(.6deg)}}
+.store.play{position:relative;overflow:hidden}
+.motion .store.play::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5s ease-in-out 1.6s infinite}
+@keyframes shine{0%,62%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+.motion .place img{animation:pan 18s ease-in-out infinite alternate}
+.motion .place:nth-child(2n) img{animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes pan{from{object-position:40% 68%}to{object-position:60% 68%}}
+.motion .quote.in svg{animation:pop .7s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms + 200ms)}
+@keyframes pop{from{transform:scale(.3);opacity:0}60%{transform:scale(1.15)}}
+.mode img{transition:transform 1.2s var(--ease)}
+.mode:hover img{transform:scale(1.05)}
+.motion .final h2 span{background:linear-gradient(90deg,var(--accent),#ffef9a,var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glint 6s linear infinite}
+@keyframes glint{to{background-position:-200% 0}}
+
 /* Scroll reveal (only when motion is allowed and JS runs) */
-.motion .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.motion .reveal{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
 .motion .reveal.in{opacity:1;transform:none}
 
 @media(max-width:1000px){
@@ -256,8 +300,9 @@ footer nav a:hover{color:var(--ink)}
 <a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=99" onblur="this.style.left='-999px'">Skip to content</a>
 
 <header class="bar" id="bar">
+  <div class="progress" id="progress"></div>
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28H2Z" fill="#fff" stroke="#e0573c" stroke-width="3" stroke-linejoin="round"/><path d="M7 24h18M9 24c1-5 3-7 7-7s6 2 7 7" fill="none" stroke="#160f22" stroke-width="2.4" stroke-linecap="round"/></svg>Easy Does It</a>
+    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34">Easy Does It</a>
     <nav aria-label="Sections">
       <a href="#play">How it plays</a><a href="#road">The road</a><a href="#jobs">Jobs</a><a href="#garage">Garage</a><a href="support.html">Support</a>
       <a class="get" href="#get">Get the game</a>
@@ -266,13 +311,14 @@ footer nav a:hover{color:var(--ink)}
 </header>
 
 <section class="hero" id="top">
+  <canvas class="rain" id="rain" aria-hidden="true"></canvas>
   <div class="hero-bg"><img id="heroimg" src="assets/hero.webp" alt="A blue hatchback crossing a red suspension bridge at dusk, city lights behind it." width="2400" height="1063" fetchpriority="high"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">A driving game about driving gently</span>
-      <h1>Easy <span>does</span> it</h1>
-      <p class="lead">Work a real clutch and gears, and carry wedding cakes, violins and very important passengers over potholes, floods and ice without spilling a drop.</p>
-      <div class="stores" id="herocta">
+      <span class="eyebrow intro" style="--d:0">A driving game about driving gently</span>
+      <h1 aria-label="Easy does it"><span class="w" style="--d:0" aria-hidden="true">Easy</span> <span class="w y" style="--d:1" aria-hidden="true">does</span> <span class="w" style="--d:2" aria-hidden="true">it</span></h1>
+      <p class="lead intro" style="--d:4">Work a real clutch and gears, and carry wedding cakes, violins and very important passengers over potholes, floods and ice without spilling a drop.</p>
+      <div class="stores intro" style="--d:5" id="herocta">
         <a class="store play" href="https://play.google.com/store/apps/details?id=io.github.frankoprifti.easydoesit">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L21 12.6c.5-.3.5-.9 0-1.2L5.1 2c-.5-.3-1.1.1-1.1.6Z" fill="currentColor"/></svg>
           <span><small>Free on</small>Google Play</span>
@@ -282,14 +328,18 @@ footer nav a:hover{color:var(--ink)}
           <span><small>Coming soon to the</small>App Store<span class="soon">In review</span></span>
         </span>
       </div>
-      <ul class="stats">
-        <li><b data-count="jobs">64</b><span>jobs</span></li>
-        <li><b data-count="vips">14</b><span>VIP passengers</span></li>
-        <li><b data-count="cars">16</b><span>cars</span></li>
+      <ul class="stats intro" style="--d:6">
+        <li><b data-up data-count="jobs">64</b><span>jobs</span></li>
+        <li><b data-up data-count="vips">14</b><span>VIP passengers</span></li>
+        <li><b data-up data-count="cars">16</b><span>cars</span></li>
       </ul>
     </div>
   </div>
 </section>
+<div class="lane" id="lane" aria-hidden="true">
+  <div class="hump" id="hump"></div>
+  <div class="runner" id="runner"><img src="assets/cars/golf2.webp" alt="" width="600" height="219"></div>
+</div>
 <div class="strip" role="presentation"></div>
 
 <main id="main">
@@ -425,14 +475,14 @@ footer nav a:hover{color:var(--ink)}
       <img src="assets/country.webp" alt="" width="1200" height="531" loading="lazy">
       <span class="eyebrow">Endless</span>
       <h2>Open Road</h2>
-      <p class="big">$150<small>a kilometre</small></p>
+      <p class="big">$<span data-up>150</span><small>a kilometre</small></p>
       <p>A road made fresh every time, that never ends. Earn more the smoother you drive, with a bonus at every kilometre. Park up whenever you like.</p>
     </article>
     <article class="mode reveal" style="--i:1">
       <img src="assets/play-ford.webp" alt="" width="1400" height="630" loading="lazy" style="object-position:30% 60%">
       <span class="eyebrow">Speed</span>
       <h2>Against the clock</h2>
-      <p class="big">25<small>stars to win</small></p>
+      <p class="big"><span data-up>25</span><small>stars to win</small></p>
       <p>When you want to go fast after all: 0 to 100 on dry and wet tarmac, a quarter mile, a hill sprint and a flying kilometre. Progress syncs with Play Games.</p>
     </article>
   </div>
@@ -495,21 +545,76 @@ footer nav a:hover{color:var(--ink)}
 
   // Scroll reveal
   if (!still && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('motion');
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }
 
+  // Count numbers up when they come into view
+  const countUp = el => {
+    const end = parseInt(el.textContent.replace(/\D/g, ''), 10); if (!end) return;
+    const t0 = performance.now(), dur = 1300;
+    const tick = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    el.textContent = '0'; requestAnimationFrame(tick);
+  };
+  if (!still) {
+    const uo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { uo.unobserve(e.target); setTimeout(() => countUp(e.target), e.target.closest('.hero') ? 700 : 150); } }), { threshold: .6 });
+    document.querySelectorAll('[data-up]').forEach(el => uo.observe(el));
+  }
+
+  // Rain over the hero scene
+  const rain = document.getElementById('rain');
+  if (!still && rain.getContext) {
+    const g = rain.getContext('2d'); let drops = [], on = true, last = 0;
+    const size = () => { const r = devicePixelRatio > 1.5 ? 1.5 : 1; rain.width = rain.clientWidth * r; rain.height = rain.clientHeight * r; g.setTransform(r, 0, 0, r, 0, 0);
+      drops = Array.from({ length: Math.round(rain.clientWidth / 14) }, () => ({ x: Math.random() * rain.clientWidth, y: Math.random() * rain.clientHeight, v: 520 + Math.random() * 380, l: 10 + Math.random() * 16, a: .12 + Math.random() * .22 })); };
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { last = 0; requestAnimationFrame(fall); } }).observe(rain);
+    const fall = t => {
+      if (!on || document.hidden) { if (on) setTimeout(() => requestAnimationFrame(fall), 300); return; }
+      const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+      const w = rain.clientWidth, h = rain.clientHeight;
+      g.clearRect(0, 0, w, h); g.lineWidth = 1.2; g.lineCap = 'round';
+      for (const d of drops) {
+        d.y += d.v * dt; d.x -= d.v * dt * .28;
+        if (d.y > h) { d.y = -d.l; d.x = Math.random() * (w + 80); }
+        g.strokeStyle = `rgba(200,210,255,${d.a})`; g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x + d.l * .28, d.y - d.l); g.stroke();
+      }
+      requestAnimationFrame(fall);
+    };
+  }
+
+  // A little car on the road under the hero: easy over the bump, then away
+  const lane = document.getElementById('lane'), runner = document.getElementById('runner'), carImg = runner.firstElementChild, hump = document.getElementById('hump');
+  if (still) runner.style.transform = 'translateX(22vw)';
+  else {
+    let x = -140, v = 170, prev = 0, live = true;
+    new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live) { prev = 0; requestAnimationFrame(drive); } }).observe(lane);
+    const bumpH = wx => { const b = hump.offsetLeft + 20, u = (wx - b) / 22; return Math.abs(u) < 1 ? 8 * (1 - u * u) : 0; };
+    const drive = t => {
+      if (!live) return;
+      const dt = prev ? Math.min(.05, (t - prev) / 1000) : 0; prev = t;
+      const W = lane.clientWidth, cw = runner.offsetWidth, b = hump.offsetLeft + 20;
+      const near = x + cw > b - 150 && x < b + 10;
+      v += ((near ? 38 : 190) - v) * Math.min(1, dt * 2.6);
+      x += v * dt; if (x > W + 40) { x = -160; v = 190; }
+      const fr = x + cw * .79, rr = x + cw * .21, hf = bumpH(fr), hr = bumpH(rr);
+      runner.style.transform = `translateX(${x}px)`;
+      carImg.style.transform = `translateY(${-(hf + hr) / 2}px) rotate(${Math.atan2(hr - hf, cw * .58)}rad)`;
+      requestAnimationFrame(drive);
+    };
+  }
+
   // Hero parallax and header edge
-  const bar = document.getElementById('bar'), hero = document.getElementById('heroimg');
+  const progress = document.getElementById('progress'), bar = document.getElementById('bar'), hero = document.getElementById('heroimg');
   let ticking = false;
   const onScroll = () => {
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => {
       const y = scrollY;
       bar.classList.toggle('scrolled', y > 8);
+      progress.style.transform = `scaleX(${Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
       if (!still && y < innerHeight * 1.2) hero.style.transform = `translate3d(0,${y * 0.22}px,0)`;
       ticking = false;
     });
